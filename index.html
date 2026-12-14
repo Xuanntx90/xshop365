@@ -221,7 +221,7 @@
             container.innerHTML = html;
         }
 
-        // Toggle Accordion
+        // Toggle Accordion (Click chính chỉ mở/đóng danh mục con, ko load sản phẩm của parent)
         function toggleCategory(catId, isMobile = false) {
             const suffix = isMobile ? '-mobile' : '';
             const subcatEl = document.getElementById(`subcat-${catId}${suffix}`);
@@ -231,7 +231,6 @@
             if (subcatEl.classList.contains('hidden')) {
                 subcatEl.classList.remove('hidden');
                 if (chevronEl) chevronEl.classList.add('open');
-                filterByCategory(catId);
             } else {
                 subcatEl.classList.add('hidden');
                 if (chevronEl) chevronEl.classList.remove('open');
