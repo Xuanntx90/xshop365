@@ -67,31 +67,59 @@
     <div class="flex-1 flex flex-col md:flex-row">
 
         <!-- Sidebar Trái (desktop) -->
-        <aside class="hidden md:block w-72 bg-sidebarbg border-r border-gray-800 p-4 shrink-0">
+        <aside class="hidden md:block w-72 bg-sidebarbg border-r border-gray-800 p-4 shrink-0 flex flex-col">
             <div class="mb-4 px-2">
                 <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Danh Mục Sản Phẩm</h2>
             </div>
-            <nav id="sidebar-categories" class="space-y-1">
+            <nav id="sidebar-categories" class="space-y-1 flex-1 overflow-y-auto">
                 <div class="text-center text-gray-400 text-sm py-4">
                     <i class="fa-solid fa-spinner fa-spin text-indigo-400"></i> Đang tải danh mục...
                 </div>
             </nav>
+
+            <!-- Widget Thông Tin Hỗ Trợ (Desktop Sidebar Bottom) -->
+            <div class="mt-auto pt-4 border-t border-gray-800/80 text-xs text-gray-400 space-y-2 bg-gray-900/50 p-3 rounded-xl">
+                <div class="font-semibold text-gray-200 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-headset text-indigo-400"></i>
+                    <span>Hỗ Trợ &amp; Liên Hệ</span>
+                </div>
+                <div class="space-y-1">
+                    <p><span class="text-gray-500">Admin:</span> <span class="text-gray-300">Xuân Nguyễn</span></p>
+                    <p><span class="text-gray-500">Bot:</span> <a href="https://t.me/XShop365_bot" target="_blank" class="text-indigo-400 hover:underline">@XShop365_bot</a></p>
+                    <p><span class="text-gray-500">Hỗ trợ:</span> 24/7 qua Telegram</p>
+                </div>
+            </div>
         </aside>
 
         <!-- Mobile khay danh mục + overlay -->
         <div id="mobile-sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 hidden md:hidden" onclick="closeMobileSidebar()"></div>
-        <aside id="mobile-sidebar" class="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-[#111827] border-r border-gray-800 p-4 z-50 md:hidden overflow-y-auto transition-transform duration-300 ease-out" aria-label="Danh mục sản phẩm (mobile)">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Danh Mục Sản Phẩm</h2>
-                <button onclick="closeMobileSidebar()" aria-label="Đóng danh mục" class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-gray-800">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-            <nav id="mobile-sidebar-categories" class="space-y-1 pb-6">
-                <div class="text-center text-gray-400 text-sm py-4">
-                    <i class="fa-solid fa-spinner fa-spin text-indigo-400"></i> Đang tải danh mục...
+        <aside id="mobile-sidebar" class="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-[#111827] border-r border-gray-800 p-4 z-50 md:hidden flex flex-col justify-between overflow-y-auto transition-transform duration-300 ease-out" aria-label="Danh mục sản phẩm (mobile)">
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Danh Mục Sản Phẩm</h2>
+                    <button onclick="closeMobileSidebar()" aria-label="Đóng danh mục" class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-gray-800">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
                 </div>
-            </nav>
+                <nav id="mobile-sidebar-categories" class="space-y-1 pb-6">
+                    <div class="text-center text-gray-400 text-sm py-4">
+                        <i class="fa-solid fa-spinner fa-spin text-indigo-400"></i> Đang tải danh mục...
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Widget Thông Tin Hỗ Trợ (Mobile Drawer Bottom) -->
+            <div class="mt-auto pt-4 border-t border-gray-800/80 text-xs text-gray-400 space-y-2 bg-gray-900/50 p-3 rounded-xl">
+                <div class="font-semibold text-gray-200 flex items-center space-x-1.5">
+                    <i class="fa-solid fa-headset text-indigo-400"></i>
+                    <span>Hỗ Trợ &amp; Liên Hệ</span>
+                </div>
+                <div class="space-y-1">
+                    <p><span class="text-gray-500">Admin:</span> <span class="text-gray-300">Xuân Nguyễn</span></p>
+                    <p><span class="text-gray-500">Bot:</span> <a href="https://t.me/XShop365_bot" target="_blank" class="text-indigo-400 hover:underline">@XShop365_bot</a></p>
+                    <p><span class="text-gray-500">Hỗ trợ:</span> 24/7 qua Telegram</p>
+                </div>
+            </div>
         </aside>
 
         <!-- Main Content: Danh sách sản phẩm -->
