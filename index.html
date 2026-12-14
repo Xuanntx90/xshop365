@@ -350,6 +350,29 @@
             closeMobileSidebar();
         }
 
+        // Filter products by category (including all descendant categories)
+        function filterByCategory(catId) {
+            // Find all descendant category IDs recursively
+            function getDescendantIds(categories, parentId) {
+                let ids = [parentId];
+                const children = categories.filter(c => c.parent_id === parentId);
+                for (const child of children) {
+                    ids = ids.concat(getDescendantIds(categories, child.id));
+                }
+                return ids;
+            }
+            
+            const descendantIds = getDescendantIds(categories, catId);
+            const filtered = allProducts.filter(p => descendantIds.includes(p.category_id));
+            
+            // Get category name for title
+            const cat = categories.find(c => c.id === catId);
+            const title = cat ? cat.name : "Danh mục";
+            
+            renderProducts(filtered, title, `Hiển thị ${filtered.length} sản phẩm trong danh mục ${title}.`);
+            closeMobileSidebar();
+        }
+
         // Hàm chuẩn hóa tiếng Việt không dấu để tìm kiếm thông minh
         function removeAccents(str) {
             if (!str) return '';
