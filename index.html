@@ -175,8 +175,18 @@
                 </button>
             `;
 
-            categories.forEach(cat => {
+            // Build tree: main categories (parent_id is null) with their children
+            const mainCats = categories.filter(c => !c.parent_id);
+            const subCatsByParent = {};
+            categories.filter(c => c.parent_id).forEach(c => {
+                if (!subCatsByParent[c.parent_id]) subCatsByParent[c.parent_id] = [];
+                subCatsByParent[c.parent_id].push(c);
+            });
+
+            mainCats.forEach(cat => {
                 const catId = cat.id;
+                const children = subCatsByParent[catId] || [];
+
                 html += `
                     <div class="category-group">
                         <button onclick="toggleCategory(${catId}, ${isMobile})" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition flex items-center justify-between">
@@ -191,6 +201,18 @@
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                 <span>Xem toàn bộ ${cat.name}</span>
                             </button>
+                `;
+
+                children.forEach(sub => {
+                    html += `
+                            <button onclick="filterByCategory(${sub.id})" class="sidebar-sub-link pl-2">
+                                <i class="fa-solid fa-cube text-xs text-gray-500"></i>
+                                <span>${sub.name}</span>
+                            </button>
+                    `;
+                });
+
+                html += `
                         </div>
                     </div>
                 `;

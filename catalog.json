@@ -19,6 +19,56 @@
       "id": 4,
       "name": "🛠️ Dịch vụ Setup",
       "parent_id": null
+    },
+    {
+      "id": 5,
+      "name": "App PC",
+      "parent_id": 1
+    },
+    {
+      "id": 6,
+      "name": "App MXH",
+      "parent_id": 1
+    },
+    {
+      "id": 7,
+      "name": "Tools & Scraper",
+      "parent_id": 1
+    },
+    {
+      "id": 8,
+      "name": "Landing Page",
+      "parent_id": 2
+    },
+    {
+      "id": 9,
+      "name": "Shop Bán Hàng",
+      "parent_id": 2
+    },
+    {
+      "id": 10,
+      "name": "Portal & Dashboard",
+      "parent_id": 2
+    },
+    {
+      "id": 11,
+      "name": "Automation Tool",
+      "parent_id": 3
+    },
+    {
+      "id": 12,
+      "name": "Marketing Extension",
+      "parent_id": 3
+    },
+    {
+      "id": 13,
+      "name": "Setup VPS / Server",
+      "parent_id": 4
+    },
+    {
+      "id": 14,
+      "name": "Cài Đặt Panel & Proxy",
+      "parent_id": 4
     }
   ],
   "products": [
@@ -53,6 +103,86 @@
       "description": "Cài đặt panel, bảo mật, tối ưu máy chủ riêng.",
       "price": 200000.0,
       "created_at": "2026-12-13 07:39:44"
+    },
+    {
+      "id": 5,
+      "category_id": 5,
+      "name": "App Quản Lý Tài Khoản PC",
+      "description": "App chạy trên Windows quản lý multilogin, auto click, đổi IP.",
+      "price": 350000.0,
+      "created_at": "2026-12-14 03:14:55"
+    },
+    {
+      "id": 6,
+      "category_id": 6,
+      "name": "Bot Tương Tác MXH Pro",
+      "description": "Tool nuôi nick, tương tác Facebook/Telegram tự động.",
+      "price": 400000.0,
+      "created_at": "2026-12-14 03:14:55"
+    },
+    {
+      "id": 7,
+      "category_id": 7,
+      "name": "Scraper Đa Năng E-commerce",
+      "description": "Tool cào dữ liệu Shopee, Lazada, TikTok Shop xuất Excel.",
+      "price": 300000.0,
+      "created_at": "2026-12-14 03:14:55"
+    },
+    {
+      "id": 8,
+      "category_id": 8,
+      "name": "Landing Page Giới Thiệu Sản Phẩm",
+      "description": "Source code HTML/Tailwind siêu nhẹ, chuẩn SEO, tốc độ cao.",
+      "price": 250000.0,
+      "created_at": "2026-12-14 03:14:55"
+    },
+    {
+      "id": 9,
+      "category_id": 9,
+      "name": "Shop Bán Key & License Tự Động",
+      "description": "Source code PHP/NodeJS tích hợp thanh toán QR và cấp key tự động.",
+      "price": 600000.0,
+      "created_at": "2026-12-14 03:14:55"
+    },
+    {
+      "id": 10,
+      "category_id": 10,
+      "name": "Portal Quản Lý Khách Hàng SaaS",
+      "description": "Dashboard full stack quản lý user, subscription, invoice.",
+      "price": 800000.0,
+      "created_at": "2026-12-14 03:14:55"
+    },
+    {
+      "id": 11,
+      "category_id": 11,
+      "name": "Extension Auto Click & Like",
+      "description": "Extension Chrome tự động tương tác theo kịch bản.",
+      "price": 150000.0,
+      "created_at": "2026-12-14 03:14:55"
+    },
+    {
+      "id": 12,
+      "category_id": 12,
+      "name": "Extension Seeding Bình Luận",
+      "description": "Công cụ hỗ trợ seeding hàng loạt trên các nền tảng web.",
+      "price": 200000.0,
+      "created_at": "2026-12-14 03:14:55"
+    },
+    {
+      "id": 13,
+      "category_id": 13,
+      "name": "Setup VPS Tối Ưu Hóa Bảo Mật",
+      "description": "Cấu hình tường lửa, fail2ban, SSH key, swap, tối ưu tốc độ.",
+      "price": 200000.0,
+      "created_at": "2026-12-14 03:14:55"
+    },
+    {
+      "id": 14,
+      "category_id": 14,
+      "name": "Cài Đặt Proxy & 9Router Keyproxy",
+      "description": "Setup hệ thống proxy rotation và keyproxy trên VPS riêng.",
+      "price": 300000.0,
+      "created_at": "2026-12-14 03:14:55"
     }
   ]
 }
