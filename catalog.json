@@ -1,0 +1,58 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "📱 Apps & Tools",
+      "parent_id": null
+    },
+    {
+      "id": 2,
+      "name": "💻 Source Code Web",
+      "parent_id": null
+    },
+    {
+      "id": 3,
+      "name": "🧩 Chrome Extensions",
+      "parent_id": null
+    },
+    {
+      "id": 4,
+      "name": "🛠️ Dịch vụ Setup",
+      "parent_id": null
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "category_id": 1,
+      "name": "Tool Cào TikTok/FB",
+      "description": "Công cụ cào data tự động, xuất Excel. Có module config riêng.",
+      "price": 300000.0,
+      "created_at": "2026-12-13 07:39:44"
+    },
+    {
+      "id": 2,
+      "category_id": 2,
+      "name": "Web Showcase Portal",
+      "description": "Mã nguồn chuẩn Vercel, tích hợp Dashboard khách hàng.",
+      "price": 500000.0,
+      "created_at": "2026-12-13 07:39:44"
+    },
+    {
+      "id": 3,
+      "category_id": 3,
+      "name": "Auto Interaction Extension",
+      "description": "Tự động tương tác Chrome, chống block.",
+      "price": 150000.0,
+      "created_at": "2026-12-13 07:39:44"
+    },
+    {
+      "id": 4,
+      "category_id": 4,
+      "name": "Setup VPS Trọn Gói",
+      "description": "Cài đặt panel, bảo mật, tối ưu máy chủ riêng.",
+      "price": 200000.0,
+      "created_at": "2026-12-13 07:39:44"
+    }
+  ]
+}

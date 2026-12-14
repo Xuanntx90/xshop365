@@ -132,17 +132,23 @@
         // Load catalog from API
         async function loadCatalog() {
             try {
-                const res = await fetch('/api/catalog');
+                const res = await fetch('catalog.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
-                categories = data.categories;
-                allProducts = data.products;
+                categories = data.categories || [];
+                allProducts = data.products || [];
                 renderSidebar('sidebar-categories');
                 renderSidebar('mobile-sidebar-categories');
                 renderProducts(allProducts, "Tất Cả Sản Phẩm", "Hiển thị toàn bộ công cụ, source code và dịch vụ kỹ thuật có sẵn.");
             } catch (err) {
                 console.error("Failed to load catalog:", err);
+                const errHtml = '<div class="glass-card rounded-2xl p-6 text-center text-sm text-red-300">Không tải được danh mục sản phẩm. Vui lòng thử lại sau ít phút.</div>';
                 document.getElementById('sidebar-categories').innerHTML = '<div class="text-red-400 text-sm p-2">Lỗi tải danh mục.</div>';
                 document.getElementById('mobile-sidebar-categories').innerHTML = '<div class="text-red-400 text-sm p-2">Lỗi tải danh mục.</div>';
+                const grid = document.getElementById('product-grid');
+                if (grid) grid.innerHTML = errHtml;
+                const counter = document.getElementById('product-count');
+                if (counter) counter.textContent = '0';
             }
         }
 
