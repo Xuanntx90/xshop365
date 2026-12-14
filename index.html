@@ -52,6 +52,17 @@
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-bold text-white text-lg shadow-lg shrink-0">X</div>
                 <span class="text-lg sm:text-xl font-bold tracking-tight text-white whitespace-nowrap truncate">X-Shop <span class="text-xs px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">365</span></span>
             </div>
+
+            <!-- Thanh tìm kiếm thông minh giữa header -->
+            <div class="hidden lg:flex items-center flex-1 max-w-md mx-6">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    </span>
+                    <input type="text" id="desktop-search-input" oninput="handleSearch(this.value)" placeholder="Tìm kiếm tool, source code, vps, fb, tiktok..." 
+                           class="w-full bg-gray-900/80 border border-gray-700/80 rounded-xl pl-10 pr-4 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition">
+                </div>
+            </div>
             <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-300">
                 <a href="index.html" class="hover:text-white transition">Tất Cả Sản Phẩm</a>
                 <a href="policy.html" class="hover:text-white transition">Chính Sách & EULA</a>
@@ -68,6 +79,17 @@
 
         <!-- Sidebar Trái (desktop) -->
         <aside class="hidden md:block w-72 bg-sidebarbg border-r border-gray-800 p-4 shrink-0 flex flex-col">
+            <!-- Ô tìm kiếm mobile/tablet/desktop sidebar -->
+            <div class="mb-4 lg:hidden">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </span>
+                    <input type="text" id="mobile-search-input" oninput="handleSearch(this.value)" placeholder="Tìm kiếm sản phẩm..." 
+                           class="w-full bg-gray-900/80 border border-gray-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-indigo-500">
+                </div>
+            </div>
+
             <div class="mb-4 px-2">
                 <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Danh Mục Sản Phẩm</h2>
             </div>
@@ -101,6 +123,18 @@
                         <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
                 </div>
+
+                <!-- Ô tìm kiếm trong mobile drawer -->
+                <div class="mb-4">
+                    <div class="relative w-full">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                        </span>
+                        <input type="text" id="mobile-drawer-search-input" oninput="handleSearch(this.value)" placeholder="Tìm kiếm sản phẩm..." 
+                               class="w-full bg-gray-900/80 border border-gray-700/80 rounded-xl pl-9 pr-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+
                 <nav id="mobile-sidebar-categories" class="space-y-1 pb-6">
                     <div class="text-center text-gray-400 text-sm py-4">
                         <i class="fa-solid fa-spinner fa-spin text-indigo-400"></i> Đang tải danh mục...
@@ -269,15 +303,36 @@
             closeMobileSidebar();
         }
 
-        function filterByCategory(catId) {
-            const cat = categories.find(c => c.id === catId);
-            // Lấy tất cả ID danh mục con nếu đây là danh mục cha (parent)
-            const subCategoryIds = categories.filter(c => c.parent_id === catId).map(c => c.id);
-            const targetIds = [catId, ...subCategoryIds];
+        // Hàm chuẩn hóa tiếng Việt không dấu để tìm kiếm thông minh
+        function removeAccents(str) {
+            if (!str) return '';
+            return str.normalize('NFD')
+                      .replace(/[\u0300-\u036f]/g, '')
+                      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+                      .toLowerCase();
+        }
 
-            const filtered = allProducts.filter(p => targetIds.includes(p.category_id));
-            renderProducts(filtered, cat ? cat.name : "Danh Mục", cat ? `Danh sách sản phẩm thuộc ${cat.name}.` : "Danh sách sản phẩm.");
-            closeMobileSidebar();
+        // Tìm kiếm thông minh (gần đúng, không dấu, tìm theo tên + mô tả)
+        function handleSearch(keyword) {
+            const q = removeAccents(keyword.trim());
+            // Đồng bộ giá trị giữa các ô input tìm kiếm
+            ['desktop-search-input', 'mobile-search-input', 'mobile-drawer-search-input'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== keyword) el.value = keyword;
+            });
+
+            if (!q) {
+                renderProducts(allProducts, "Tất Cả Sản Phẩm", "Hiển thị toàn bộ công cụ, source code và dịch vụ kỹ thuật có sẵn.");
+                return;
+            }
+
+            const filtered = allProducts.filter(p => {
+                const nameNorm = removeAccents(p.name || '');
+                const descNorm = removeAccents(p.description || '');
+                return nameNorm.includes(q) || descNorm.includes(q);
+            });
+
+            renderProducts(filtered, `Kết quả tìm kiếm: "${keyword}"`, `Tìm thấy ${filtered.length} sản phẩm phù hợp với từ khóa.`);
         }
 
         function showAllProducts() {
