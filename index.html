@@ -6,6 +6,7 @@
     <title>X-Shop | Kho Tools, Source Code & Dịch Vụ Kỹ Thuật Số</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -25,38 +26,49 @@
     <style>
         body { font-family: 'Inter', sans-serif; background-color: #0b0f19; color: #f3f4f6; }
         .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
-        .sidebar-link { @apply flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-white hover:bg-gray-800 transition; }
-        .sidebar-sub-link { @apply flex items-center space-x-2 px-2 py-1.5 rounded text-xs text-gray-400 hover:text-white hover:bg-gray-800 transition; }
-        .category-chevron { @apply fa-solid fa-chevron-right text-xs text-gray-500 transition-transform; }
-        .category-chevron.open { @apply rotate-90; }
+        .category-chevron { font-size: .75rem; color: #6b7280; transition: transform .2s ease; }
+        .category-chevron.open { transform: rotate(90deg); }
+        .sidebar-sub-link { display: flex; align-items: center; gap: .5rem; padding: .375rem .5rem; border-radius: .25rem; font-size: .75rem; color: #9ca3af; transition: all .15s ease; width: 100%; text-align: left; }
+        .sidebar-sub-link:hover { color: #fff; background-color: #1f2937; }
+        /* Mobile drawer */
+        #mobile-sidebar { transform: translateX(-100%); }
+        #mobile-sidebar.open { transform: translateX(0); }
+        body.drawer-open { overflow: hidden; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="dark min-h-screen flex flex-col">
 
     <!-- Header -->
     <header class="sticky top-0 z-50 glass-card border-b border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-bold text-white text-lg shadow-lg">X</div>
-                <span class="text-xl font-bold tracking-tight text-white">X-Shop <span class="text-xs px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">365</span></span>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center space-x-2 sm:space-x-3 min-w-0">
+                <!-- Mobile menu button -->
+                <button id="mobile-sidebar-toggle" onclick="toggleMobileSidebar()" aria-label="Mở danh mục sản phẩm"
+                        class="md:hidden -ml-1 w-11 h-11 flex items-center justify-center rounded-xl text-gray-300 hover:text-white hover:bg-gray-800 transition shrink-0">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-bold text-white text-lg shadow-lg shrink-0">X</div>
+                <span class="text-lg sm:text-xl font-bold tracking-tight text-white whitespace-nowrap truncate">X-Shop <span class="text-xs px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">365</span></span>
             </div>
             <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-300">
                 <a href="#" onclick="showAllProducts(); return false;" class="hover:text-white transition">Tất Cả Sản Phẩm</a>
                 <a href="#about" class="hover:text-white transition">Về Chúng Tôi</a>
                 <a href="#policy" class="hover:text-white transition">Chính Sách & EULA</a>
             </nav>
-            <a href="https://t.me/XShop365_bot" target="_blank" class="inline-flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-lg shadow-indigo-600/30 transition">
+            <a href="https://t.me/XShop365_bot" target="_blank" class="inline-flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl shadow-lg shadow-indigo-600/30 transition shrink-0">
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.228-.46-1.903-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.12.098.153.228.166.331.015.116.03.378.013.582z"/></svg>
-                <span>Mở Telegram Bot</span>
+                <span class="hidden sm:inline">Mở Telegram Bot</span>
             </a>
         </div>
     </header>
 
     <!-- Main Layout: Sidebar + Content -->
     <div class="flex-1 flex flex-col md:flex-row">
-        
-        <!-- Sidebar Trái: Danh mục cây thu gọn (Accordion) -->
-        <aside class="w-full md:w-72 bg-sidebarbg border-r border-gray-800 p-4 shrink-0 hidden md:block">
+
+        <!-- Sidebar Trái (desktop) -->
+        <aside class="hidden md:block w-72 bg-sidebarbg border-r border-gray-800 p-4 shrink-0">
             <div class="mb-4 px-2">
                 <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Danh Mục Sản Phẩm</h2>
             </div>
@@ -67,19 +79,16 @@
             </nav>
         </aside>
 
-        <!-- Mobile Sidebar Toggle Button -->
-        <button id="mobile-sidebar-toggle" class="md:hidden fixed bottom-6 right-4 z-40 bg-indigo-600 text-white p-3 rounded-full shadow-lg" onclick="toggleMobileSidebar()">
-            <i class="fa-solid fa-filter text-xl"></i>
-        </button>
-
-        <!-- Mobile Sidebar Overlay -->
-        <div id="mobile-sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden" onclick="closeMobileSidebar()"></div>
-        <aside id="mobile-sidebar" class="fixed inset-y-0 right-0 w-full md:w-72 bg-sidebarbg border-l border-gray-800 p-4 z-40 transform translate-x-full transition-transform duration-300 md:hidden" aria-label="Mobile categories">
+        <!-- Mobile khay danh mục + overlay -->
+        <div id="mobile-sidebar-overlay" class="fixed inset-0 bg-black/60 z-40 hidden md:hidden" onclick="closeMobileSidebar()"></div>
+        <aside id="mobile-sidebar" class="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-[#111827] border-r border-gray-800 p-4 z-50 md:hidden overflow-y-auto transition-transform duration-300 ease-out" aria-label="Danh mục sản phẩm (mobile)">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="text-xs font-semibold uppercase tracking-wider text-gray-400">Danh Mục Sản Phẩm</h2>
-                <button onclick="closeMobileSidebar()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                <button onclick="closeMobileSidebar()" aria-label="Đóng danh mục" class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-white hover:bg-gray-800">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
             </div>
-            <nav id="mobile-sidebar-categories" class="space-y-1 overflow-y-auto max-h-[calc(100vh-100px)]">
+            <nav id="mobile-sidebar-categories" class="space-y-1 pb-6">
                 <div class="text-center text-gray-400 text-sm py-4">
                     <i class="fa-solid fa-spinner fa-spin text-indigo-400"></i> Đang tải danh mục...
                 </div>
@@ -87,11 +96,11 @@
         </aside>
 
         <!-- Main Content: Danh sách sản phẩm -->
-        <main class="flex-1 p-6 md:p-8 bg-darkbg overflow-y-auto">
+        <main class="flex-1 p-4 sm:p-6 md:p-8 bg-darkbg overflow-y-auto min-w-0">
             <div class="max-w-7xl mx-auto">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 pb-4 border-b border-gray-800">
                     <div class="mb-3 sm:mb-0">
-                        <h2 id="current-category-title" class="text-3xl font-bold text-white">Tất Cả Sản Phẩm</h2>
+                        <h2 id="current-category-title" class="text-2xl sm:text-3xl font-bold text-white">Tất Cả Sản Phẩm</h2>
                         <p id="current-category-desc" class="text-sm text-gray-400 mt-1">Khám phá các công cụ, source code và dịch vụ kỹ thuật chất lượng cao.</p>
                     </div>
                     <div class="text-sm text-gray-400">
@@ -100,7 +109,7 @@
                 </div>
 
                 <!-- Product Grid -->
-                <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                     <div class="col-span-full text-center py-12 text-gray-500">
                         <i class="fa-solid fa-spinner fa-spin text-3xl text-indigo-400 mb-3"></i>
                         <p>Đang tải sản phẩm...</p>
@@ -137,8 +146,8 @@
                 const data = await res.json();
                 categories = data.categories || [];
                 allProducts = data.products || [];
-                renderSidebar('sidebar-categories');
-                renderSidebar('mobile-sidebar-categories');
+                renderSidebar('sidebar-categories', false);
+                renderSidebar('mobile-sidebar-categories', true);
                 renderProducts(allProducts, "Tất Cả Sản Phẩm", "Hiển thị toàn bộ công cụ, source code và dịch vụ kỹ thuật có sẵn.");
             } catch (err) {
                 console.error("Failed to load catalog:", err);
@@ -152,12 +161,13 @@
             }
         }
 
-        // Render sidebar tree
-        function renderSidebar(containerId) {
+        // Render sidebar tree (dùng chung cho desktop + mobile)
+        function renderSidebar(containerId, isMobile) {
             const container = document.getElementById(containerId);
+            if (!container) return;
+            const suffix = isMobile ? '-mobile' : '';
             let html = '';
 
-            // "Tất cả" button
             html += `
                 <button onclick="filterAll()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-gray-800 transition flex items-center space-x-3">
                     <i class="fa-solid fa-border-all text-indigo-400 w-5"></i>
@@ -167,16 +177,14 @@
 
             categories.forEach(cat => {
                 const catId = cat.id;
-                const suffix = containerId === 'mobile-sidebar-categories' ? '-mobile' : '';
-                
                 html += `
                     <div class="category-group">
-                        <button onclick="toggleCategory(${catId}${suffix ? ", true" : ""})" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition flex items-center justify-between">
-                            <div class="flex items-center space-x-3">
-                                <i class="fa-solid fa-folder text-yellow-500 w-5"></i>
-                                <span class="group-hover:text-white">${cat.name}</span>
+                        <button onclick="toggleCategory(${catId}, ${isMobile})" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition flex items-center justify-between">
+                            <div class="flex items-center space-x-3 min-w-0">
+                                <i class="fa-solid fa-folder text-yellow-500 w-5 shrink-0"></i>
+                                <span class="truncate">${cat.name}</span>
                             </div>
-                            <i id="chevron-${catId}${suffix}" class="category-chevron"></i>
+                            <i id="chevron-${catId}${suffix}" class="fa-solid fa-chevron-right category-chevron shrink-0"></i>
                         </button>
                         <div id="subcat-${catId}${suffix}" class="hidden pl-8 pr-2 py-1 space-y-1 bg-gray-900/40 rounded-lg my-1">
                             <button onclick="filterByCategory(${catId})" class="sidebar-sub-link">
@@ -191,20 +199,20 @@
             container.innerHTML = html;
         }
 
-        // Toggle Accordion (Click 1 mở, Click 2 thu gọn)
+        // Toggle Accordion
         function toggleCategory(catId, isMobile = false) {
             const suffix = isMobile ? '-mobile' : '';
             const subcatEl = document.getElementById(`subcat-${catId}${suffix}`);
             const chevronEl = document.getElementById(`chevron-${catId}${suffix}`);
-            
+            if (!subcatEl) return;
+
             if (subcatEl.classList.contains('hidden')) {
                 subcatEl.classList.remove('hidden');
-                chevronEl.classList.add('open');
-                // Lọc sản phẩm khi mở danh mục
+                if (chevronEl) chevronEl.classList.add('open');
                 filterByCategory(catId);
             } else {
                 subcatEl.classList.add('hidden');
-                chevronEl.classList.remove('open');
+                if (chevronEl) chevronEl.classList.remove('open');
             }
         }
 
@@ -254,9 +262,9 @@
                             <h3 class="text-xl font-bold text-white group-hover:text-indigo-400 transition mb-2">${p.name}</h3>
                             <p class="text-gray-400 text-sm mb-4 line-clamp-3">${p.description || 'Không có mô tả chi tiết.'}</p>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between">
-                            <span class="text-xs text-gray-500"><i class="fa-solid fa-shield-halved mr-1 text-emerald-500"></i>Bảo hành & Hỗ trợ 24/7</span>
-                            <a href="https://t.me/XShop365_bot" target="_blank" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition flex items-center space-x-1.5 shadow">
+                        <div class="mt-6 pt-4 border-t border-gray-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-2">
+                            <span class="text-xs text-gray-500 whitespace-nowrap"><i class="fa-solid fa-shield-halved mr-1 text-emerald-500"></i>Bảo hành &amp; Hỗ trợ 24/7</span>
+                            <a href="https://t.me/XShop365_bot" target="_blank" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition flex items-center justify-center space-x-1.5 shadow shrink-0">
                                 <i class="fa-brands fa-telegram"></i>
                                 <span>Mua Qua Telegram</span>
                             </a>
@@ -268,20 +276,28 @@
             grid.innerHTML = html;
         }
 
-        // Mobile Sidebar
+        // Mobile drawer
         function toggleMobileSidebar() {
             const sidebar = document.getElementById('mobile-sidebar');
-            const overlay = document.getElementById('mobile-sidebar-overlay');
-            sidebar.classList.toggle('translate-x-full');
-            overlay.classList.toggle('hidden');
+            (sidebar.classList.contains('open')) ? closeMobileSidebar() : openMobileSidebar();
+        }
+
+        function openMobileSidebar() {
+            document.getElementById('mobile-sidebar').classList.add('open');
+            document.getElementById('mobile-sidebar-overlay').classList.remove('hidden');
+            document.body.classList.add('drawer-open');
         }
 
         function closeMobileSidebar() {
             const sidebar = document.getElementById('mobile-sidebar');
             const overlay = document.getElementById('mobile-sidebar-overlay');
-            sidebar.classList.add('translate-x-full');
-            overlay.classList.add('hidden');
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.add('hidden');
+            document.body.classList.remove('drawer-open');
         }
+
+        // Đóng drawer bằng phím Esc
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileSidebar(); });
 
         // Load on start
         loadCatalog();
