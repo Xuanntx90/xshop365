@@ -244,7 +244,11 @@
 
         function filterByCategory(catId) {
             const cat = categories.find(c => c.id === catId);
-            const filtered = allProducts.filter(p => p.category_id === catId);
+            // Lấy tất cả ID danh mục con nếu đây là danh mục cha (parent)
+            const subCategoryIds = categories.filter(c => c.parent_id === catId).map(c => c.id);
+            const targetIds = [catId, ...subCategoryIds];
+
+            const filtered = allProducts.filter(p => targetIds.includes(p.category_id));
             renderProducts(filtered, cat ? cat.name : "Danh Mục", cat ? `Danh sách sản phẩm thuộc ${cat.name}.` : "Danh sách sản phẩm.");
             closeMobileSidebar();
         }
